@@ -1,0 +1,14 @@
+// Iterative factorial.
+fn factorial(n: i32) -> i32 {
+  let mut result: i32 = 1;
+  let mut i: i32 = 2;
+  while i <= n {
+    result = result * i;
+    i = i + 1;
+  }
+  return result;
+}
+
+fn main() -> i32 {
+  return factorial(10);
+}

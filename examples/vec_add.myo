@@ -1,0 +1,24 @@
+// Sum of pairs — exercises the SLP vectorizer.
+//
+// After O2, the four independent additions in `sum_four` are recognized
+// by the SLP vectorizer and fused into a single 4-lane vec.add. View
+// the vectorized form with:
+//
+//   myotisc --emit=ir --opt=2 examples/vec_add.myo
+//
+// This example deliberately keeps the input size at 4 lanes so all
+// arguments fit in registers in the System V AMD64 calling convention.
+fn sum_four(
+  a0: i32, a1: i32, a2: i32, a3: i32,
+  b0: i32, b1: i32, b2: i32, b3: i32
+) -> i32 {
+  let s0: i32 = a0 + b0;
+  let s1: i32 = a1 + b1;
+  let s2: i32 = a2 + b2;
+  let s3: i32 = a3 + b3;
+  return s0 + s1 + s2 + s3;
+}
+
+fn main() -> i32 {
+  return sum_four(1, 2, 3, 4, 8, 7, 6, 5);
+}

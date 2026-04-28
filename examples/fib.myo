@@ -1,0 +1,17 @@
+// Compute the n-th Fibonacci number iteratively.
+fn fib(n: i32) -> i32 {
+  let mut a: i32 = 0;
+  let mut b: i32 = 1;
+  let mut i: i32 = 0;
+  while i < n {
+    let t: i32 = a + b;
+    a = b;
+    b = t;
+    i = i + 1;
+  }
+  return a;
+}
+
+fn main() -> i32 {
+  return fib(10);
+}

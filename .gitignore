@@ -1,0 +1,10 @@
+build/
+*.o
+*.s
+*.a
+*.so
+*.dylib
+.vscode/
+.idea/
+.DS_Store
+compile_commands.json

@@ -1,0 +1,10 @@
+// Demonstrates PTX kernel emission: any function whose name begins with
+// `kernel_` is emitted as a `.visible .entry` PTX kernel by the PTX
+// backend.
+fn kernel_scale(x: i32, factor: i32) -> i32 {
+  return x * factor;
+}
+
+fn main() -> i32 {
+  return kernel_scale(7, 6);
+}

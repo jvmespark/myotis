@@ -1,0 +1,16 @@
+file(GLOB UNIT_TESTS "${CMAKE_CURRENT_SOURCE_DIR}/unit/*.cpp")
+foreach(t ${UNIT_TESTS})
+  get_filename_component(name ${t} NAME_WE)
+  add_executable(${name} ${t})
+  target_link_libraries(${name} PRIVATE myotis)
+  add_test(NAME ${name} COMMAND ${name})
+endforeach()
+
+file(GLOB INT_TESTS "${CMAKE_CURRENT_SOURCE_DIR}/integration/*.cpp")
+foreach(t ${INT_TESTS})
+  get_filename_component(name ${t} NAME_WE)
+  add_executable(${name} ${t})
+  target_link_libraries(${name} PRIVATE myotis)
+  add_test(NAME ${name} COMMAND ${name}
+           WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/integration)
+endforeach()
